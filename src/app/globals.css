@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #05070d;
+  --foreground: #ffffff;
+  --neon-green: #00ff9f;
+  --neon-orange: #ff7a18;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-neon-green: var(--neon-green);
+  --color-neon-orange: var(--neon-orange);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  --background-image-grid: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.grid-bg {
+  background-image: var(--background-image-grid);
+  background-size: 50px 50px;
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(0, 255, 159, 0.5);
+}
+
+.text-glow-orange {
+  text-shadow: 0 0 10px rgba(255, 122, 24, 0.5);
+}
+
+.neon-border-green {
+  border: 1px solid var(--neon-green);
+  box-shadow: 0 0 10px rgba(0, 255, 159, 0.2);
+}
+
+.neon-glow-green {
+  box-shadow: 0 0 20px rgba(0, 255, 159, 0.4);
+}
+
+.neon-glow-orange {
+  box-shadow: 0 0 20px rgba(255, 122, 24, 0.4);
+}
